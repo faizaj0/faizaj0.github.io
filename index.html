@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Faiza Jalil</title>
-<meta name="claude:search" content="An academic homepage for a machine learning researcher in London, designed like a scholarly atlas. It opens with an interactive map of ideas where visitors click historical routes by which ideas travelled between fields, such as neuroscience to computer science. Below, a book-like layout with margin notes covers research, publications, experience and education.">
+<meta name="claude:search" content="An academic homepage for a machine learning researcher in London, laid out like a scholarly book. A short introduction and a statement about how ideas travel between fields lead into a layout with margin notes covering research, projects, experience and education.">
 <meta name="description" content="Faiza Jalil: machine learning researcher and engineer in London, working on foundation models and how ideas travel between fields.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,31 +33,11 @@ p{margin:0 0 14px}
 .wrap{max-width:1200px;margin:0 auto}
 
 header{padding-top:clamp(28px,4vw,56px)}
-.top{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.3fr);gap:clamp(24px,4vw,64px);align-items:center}
+.top{max-width:68ch}
 h1{font-size:clamp(44px,6vw,64px);letter-spacing:-.01em}
 .role{font-size:clamp(20px,2.2vw,24px);font-style:italic;color:var(--mute);margin:10px 0 22px}
 .links{display:flex;flex-wrap:wrap;gap:6px 18px;font:500 15px/1.4 Inter,system-ui,sans-serif;margin-top:20px}
-@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}}
 
-figure{margin:0}
-.plate{background:var(--sea);border:1px solid var(--rule);border-radius:4px;padding:10px}
-.plate svg{display:block;width:100%;height:auto}
-.plate .reg{fill:var(--land);stroke:var(--contour);stroke-width:1.2}
-.plate .ring{fill:none;stroke:var(--contour);stroke-width:1;opacity:.8}
-.plate .grat{stroke:var(--contour);stroke-width:.6;opacity:.55}
-.plate .lbl{font:600 15px Inter,system-ui,sans-serif;fill:var(--ink)}
-.plate .route{fill:none;stroke:var(--blue);stroke-width:2;stroke-dasharray:3 6;opacity:.55;cursor:pointer;transition:opacity .2s}
-.plate .route.on{stroke:var(--acc);stroke-width:3.5;stroke-dasharray:none;opacity:1}
-.plate .hit{fill:none;stroke:transparent;stroke-width:18;cursor:pointer}
-.plate .dot{fill:var(--acc)}
-.plate .tag{font:italic 13px Newsreader,serif;fill:var(--mute)}
-figcaption{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:14px 6px 4px}
-.cap b{font-weight:600}
-.cap .yr{color:var(--acc);font:600 14px Inter,sans-serif;margin-right:8px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{font:500 14px Inter,system-ui,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
-.chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
-.note{font:13px Inter,sans-serif;color:var(--mute)}
 
 .thesis{margin-top:clamp(36px,5vw,64px);border-block:1px solid var(--rule);padding-block:28px}
 .thesis p{font-size:clamp(21px,2.4vw,27px);line-height:1.4;max-width:40ch;margin:0}
@@ -90,7 +70,6 @@ section+section{border-top:1px solid var(--rule)}
 
 footer{padding-block:48px 64px;border-top:1px solid var(--rule)}
 footer .sec>h2{color:var(--blue)}
-@media (prefers-reduced-motion:reduce){.plate .route{transition:none}}
 </style>
 </head>
 <body>
@@ -109,30 +88,6 @@ footer .sec>h2{color:var(--blue)}
       </div>
     </div>
 
-    <figure class="plate">
-      <svg id="map" viewBox="0 0 640 470" role="img" aria-labelledby="mapTitle">
-        <title id="mapTitle">A map of ideas: fields drawn as islands, with routes showing famous ideas that travelled between them</title>
-        <g class="grat">
-          <path d="M0 94H640M0 188H640M0 282H640M0 376H640M128 0V470M256 0V470M384 0V470M512 0V470"/>
-        </g>
-        <g id="regions"></g>
-        <g id="routes"></g>
-        <circle id="dot" class="dot" r="6" cx="-20" cy="-20"/>
-        <g id="labels"></g>
-        <g transform="translate(44 46)" class="sans">
-          <circle r="22" fill="none" stroke="var(--contour)"/>
-          <path d="M0 -18 L5 0 L0 18 L-5 0Z" fill="var(--ink)"/>
-          <path d="M0 -18 L5 0 L-5 0Z" fill="var(--acc)"/>
-          <text y="-28" text-anchor="middle" class="lbl" style="font-size:12px">N</text>
-        </g>
-        <text x="16" y="456" class="tag">A map of ideas · plate I</text>
-      </svg>
-      <figcaption>
-        <div class="cap" id="cap" aria-live="polite"></div>
-        <div class="chips" id="chips" role="group" aria-label="Choose a route"></div>
-        <div class="note">Click a route. Each is a real case of an idea crossing fields: the kind of link my research teaches models to find.</div>
-      </figcaption>
-    </figure>
   </div>
 
   <div class="wrap thesis">
@@ -182,14 +137,26 @@ footer .sec>h2{color:var(--blue)}
     </section>
 
     <section id="projects" class="sec">
-      <h2>Other work</h2>
+      <h2>Projects</h2>
       <div class="body">
-        <div class="entry"><h3>Adaptive quantile exclusion for Truncated Quantile Critics</h3>
-          <p>A distributional reinforcement learning method that outperforms TD3 and SAC. <a href="https://github.com/faizaj0/ACC">code</a></p></div>
-        <div class="entry"><h3>Q-learning for robot navigation</h3>
-          <p><a href="https://github.com/faizaj0/robotlearning">code</a></p></div>
+        <div class="entry"><h3>Adaptively Calibrated Critics for bipedal walking</h3>
+          <p>Distributional reinforcement learning on BipedalWalker-v3, easy and hardcore modes: adaptively adjusting quantile truncation to reduce overestimation bias, outperforming TD3 and SAC. <a href="https://github.com/faizaj0/ACC">code</a></p></div>
+        <div class="entry"><h3>Robot learning</h3>
+          <p>Q-learning for robot navigation. <a href="https://github.com/faizaj0/robotlearning">code</a></p></div>
+        <div class="entry"><h3>Diffusion models from scratch</h3>
+          <p>A variational autoencoder and a latent denoising diffusion model in PyTorch, trained on a custom image dataset, from data loading to sampling. <a href="https://github.com/faizaj0/hotdog_imagegen">code</a></p></div>
+        <div class="entry"><h3>Efficient CIFAR-100 classification and generation</h3>
+          <p>A ResNet with depthwise separable convolutions under 100,000 parameters, and a conditional spectral-normalisation GAN under one million. <a href="https://github.com/faizaj0/imageGenerationCIFAR100">code</a></p></div>
+        <div class="entry"><h3>Transformer for English–Russian translation</h3>
+          <p>An implementation of the original Transformer, trained on the Opus Books English–Russian corpus. <a href="https://github.com/faizaj0/TransformerTranslationRussian">code</a></p></div>
+        <div class="entry"><h3>Character-level name generation</h3>
+          <p>An LSTM that learns to generate new names. <a href="https://github.com/faizaj0/LSTM_nameGen">code</a></p></div>
+        <div class="entry"><h3>Virtual reality renderer</h3>
+          <p>A 3D renderer with perspective projection, quaternion-based IMU head tracking and level-of-detail optimisation. <a href="https://github.com/faizaj0/VRCourseworkFinal">code</a></p></div>
+        <div class="entry"><h3>Credit card default prediction</h3>
+          <p>Machine learning models for predicting credit card default. <a href="https://github.com/faizaj0/Credit-Card-Default-Prediction">code</a></p></div>
       </div>
-      <aside class="margin"><b>Interests</b><br>Foundation models, evaluation, reinforcement learning. And, outside ML, the humanities and maps: how models represent place and history.</aside>
+      <aside class="margin"><b>Interests</b><br>Foundation models, evaluation, reinforcement learning. And, outside ML, the humanities and maps: how models represent place and history.<br><br><a href="https://github.com/faizaj0">All repositories on GitHub</a></aside>
     </section>
 
     <section id="experience" class="sec">
@@ -223,56 +190,5 @@ footer .sec>h2{color:var(--blue)}
   </div>
 </footer>
 
-<script>
-{
-const R=[
- {n:'Physics',x:130,y:150,rx:92,ry:62},
- {n:'Materials',x:322,y:88,rx:78,ry:46},
- {n:'Neuroscience',x:512,y:128,rx:96,ry:58},
- {n:'Computer science',x:340,y:268,rx:112,ry:66},
- {n:'Biology',x:530,y:356,rx:86,ry:56},
- {n:'Economics',x:142,y:370,rx:94,ry:58}];
-const T=[
- {a:'Neuroscience',b:'Computer science',d:'M470 160 Q430 210 378 232',y:'1943',t:'Artificial neurons',s:'McCulloch and Pitts model the neuron as a logic unit, the seed of neural networks.'},
- {a:'Physics',b:'Computer science',d:'M178 182 Q230 250 262 262',y:'1985',t:'Boltzmann machines',s:'Statistical physics gives machine learning an energy-based model of learning.'},
- {a:'Materials',b:'Computer science',d:'M322 132 Q300 180 322 206',y:'1983',t:'Simulated annealing',s:'Slowly cooling metal to remove defects becomes a general optimisation method.'},
- {a:'Biology',b:'Computer science',d:'M486 320 Q450 300 420 292',y:'1975',t:'Genetic algorithms',s:'Holland turns natural selection into a way to search for solutions.'},
- {a:'Economics',b:'Biology',d:'M232 384 Q350 430 448 372',y:'1838',t:'Malthus to Darwin',s:'Reading Malthus on population pressure helps Darwin see natural selection.'},
- {a:'Physics',b:'Economics',d:'M112 210 Q90 270 120 314',y:'1973',t:'Black–Scholes',s:'An equation like the physics of heat diffusion prices financial options.'}];
-const NS='http://www.w3.org/2000/svg';
-const reg=document.getElementById('regions'),rt=document.getElementById('routes'),lb=document.getElementById('labels');
-const mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
-R.forEach(r=>{
-  reg.append(mk('ellipse',{class:'reg',cx:r.x,cy:r.y,rx:r.rx,ry:r.ry}));
-  reg.append(mk('ellipse',{class:'ring',cx:r.x+4,cy:r.y+3,rx:r.rx*.68,ry:r.ry*.62}));
-  reg.append(mk('ellipse',{class:'ring',cx:r.x+6,cy:r.y+4,rx:r.rx*.36,ry:r.ry*.32}));
-  const t=mk('text',{class:'lbl',x:r.x,y:r.y+5,'text-anchor':'middle'});t.textContent=r.n;lb.append(t);
-});
-const paths=T.map((r,i)=>{
-  const p=mk('path',{class:'route',d:r.d,id:'r'+i,'marker-end':''});
-  const h=mk('path',{class:'hit',d:r.d});
-  h.addEventListener('click',()=>sel(i));p.addEventListener('click',()=>sel(i));
-  rt.append(p,h);return p;
-});
-const chips=document.getElementById('chips'),cap=document.getElementById('cap'),dot=document.getElementById('dot');
-chips.innerHTML=T.map((r,i)=>`<button type="button" id="c${i}" aria-pressed="false">${r.a} → ${r.b}</button>`).join('');
-chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)sel(+b.id.slice(1))});
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let raf=0;
-function sel(i){
-  paths.forEach((p,j)=>p.classList.toggle('on',j===i));
-  [...chips.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
-  const r=T[i];
-  cap.innerHTML=`<span class="yr">${r.y}</span><b>${r.t}</b>: ${r.s}`;
-  cancelAnimationFrame(raf);
-  const p=paths[i],L=p.getTotalLength();
-  if(still){const e=p.getPointAtLength(L);dot.setAttribute('cx',e.x);dot.setAttribute('cy',e.y);return}
-  const t0=performance.now();
-  const step=now=>{const k=((now-t0)/1800)%1,q=p.getPointAtLength(k*L);dot.setAttribute('cx',q.x);dot.setAttribute('cy',q.y);raf=requestAnimationFrame(step)};
-  raf=requestAnimationFrame(step);
-}
-sel(0);
-}
-</script>
 </body>
 </html>
