@@ -4,8 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Faiza Jalil</title>
-<meta name="claude:search" content="An academic homepage for a machine learning researcher in London, laid out like a scholarly book. A short introduction and a statement about how ideas travel between fields lead into a layout with margin notes covering research, projects, experience and education.">
-<meta name="description" content="Faiza Jalil: machine learning researcher and engineer in London, working on foundation models and how ideas travel between fields.">
+<meta name="claude:search" content="An academic homepage for a machine learning researcher and engineer in London, laid out like a scholarly book with margin notes. It covers a short biography, news, research with a diagram of the method, projects grouped by theme, experience, education and contact links.">
+<meta name="description" content="Faiza Jalil is a machine learning researcher and engineer in London, working on foundation models, rigorous evaluation, and retrieving how ideas travel between scientific fields.">
+<meta name="author" content="Faiza Jalil">
+<link rel="canonical" href="https://faizaj0.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Faiza Jalil · Machine learning researcher and engineer">
+<meta property="og:description" content="Foundation models, rigorous evaluation, and how ideas travel between scientific fields. Imperial MSc in AI and ML (Distinction).">
+<meta property="og:url" content="https://faizaj0.github.io/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23173f8a'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' fill='white' text-anchor='middle'%3EFJ%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -14,118 +22,170 @@
 --bg:light-dark(#ffffff,#0d1420);
 --ink:light-dark(#121826,#e7ecf3);
 --mute:light-dark(#566175,#9aa7ba);
---sea:light-dark(#eaf1f8,#122035);
---land:light-dark(#ffffff,#1a2a42);
---contour:light-dark(#b9cbe0,#355078);
+--tint:light-dark(#f1f5fa,#14203a);
+--node:light-dark(#ffffff,#1a2a42);
+--edge:light-dark(#b9cbe0,#3a5680);
 --blue:light-dark(#173f8a,#8fb1ee);
---acc:light-dark(#d9482b,#ff7a5c);
+--acc:light-dark(#c8432a,#ff7a5c);
 --rule:light-dark(#dde4ee,#26344a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:24px}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Newsreader,Georgia,serif;overflow-x:clip}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Newsreader,Georgia,serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:var(--blue);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-h1,h2{font-weight:600;line-height:1.05;margin:0}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:2px}
+h1,h2,h3{font-weight:600;margin:0}
 p{margin:0 0 14px}
-.sans{font-family:Inter,system-ui,sans-serif}
+.skip{position:absolute;left:-999px;top:8px;background:var(--bg);padding:8px 12px;font:500 15px Inter,sans-serif}
+.skip:focus{left:16px;z-index:9}
 .band{padding-inline:max(5vw,16px)}
 .wrap{max-width:1200px;margin:0 auto}
 
-header{padding-top:clamp(28px,4vw,56px)}
-.top{max-width:68ch}
-h1{font-size:clamp(44px,6vw,64px);letter-spacing:-.01em}
-.role{font-size:clamp(20px,2.2vw,24px);font-style:italic;color:var(--mute);margin:10px 0 22px}
-.links{display:flex;flex-wrap:wrap;gap:6px 18px;font:500 15px/1.4 Inter,system-ui,sans-serif;margin-top:20px}
+.sec{display:grid;grid-template-columns:180px minmax(0,1fr) 230px;gap:clamp(20px,3vw,48px)}
+.body{max-width:66ch}
+.margin{font:14px/1.6 Inter,system-ui,sans-serif;color:var(--mute);border-left:2px solid var(--rule);padding-left:14px;align-self:start}
+.margin b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+.margin p{margin:0 0 14px}
+.margin p:last-child{margin:0}
+@media(max-width:1000px){.sec{grid-template-columns:minmax(0,1fr)}.margin{max-width:66ch}}
 
+header{padding-block:clamp(32px,5vw,72px) clamp(24px,3vw,40px)}
+nav ul{list-style:none;margin:0;padding:0;font:500 15px/1.4 Inter,system-ui,sans-serif;display:flex;flex-direction:column;gap:10px;position:sticky;top:24px}
+nav a{color:var(--mute);text-decoration:none}
+nav a:hover{color:var(--blue)}
+@media(max-width:1000px){nav ul{flex-direction:row;flex-wrap:wrap;gap:6px 18px;position:static}}
+h1{font-size:clamp(44px,6vw,64px);line-height:1.02;letter-spacing:-.01em}
+.role{font-size:clamp(20px,2.2vw,24px);font-style:italic;color:var(--mute);margin:10px 0 24px}
+.lede{font-size:clamp(19px,1.9vw,21px)}
+.links{display:flex;flex-wrap:wrap;gap:6px 20px;font:500 15px/1.4 Inter,system-ui,sans-serif;margin-top:22px}
 
-.thesis{margin-top:clamp(36px,5vw,64px);border-block:1px solid var(--rule);padding-block:28px}
-.thesis p{font-size:clamp(21px,2.4vw,27px);line-height:1.4;max-width:40ch;margin:0}
-.thesis p em{color:var(--acc);font-style:italic}
+section{padding-block:clamp(36px,5vw,60px);border-top:1px solid var(--rule)}
+section>h2,footer h2{font-size:clamp(24px,2.6vw,30px);font-style:italic;font-weight:400;color:var(--blue);line-height:1.15}
 
-section{padding-block:clamp(36px,5vw,64px)}
-.sec{display:grid;grid-template-columns:200px minmax(0,1fr) 220px;gap:clamp(20px,3vw,48px)}
-.sec>h2{font-size:clamp(26px,2.8vw,32px);font-style:italic;font-weight:400;color:var(--blue)}
-.body{max-width:68ch}
-.margin{font:14px/1.55 Inter,system-ui,sans-serif;color:var(--mute);border-left:2px solid var(--rule);padding-left:14px;align-self:start}
-.margin b{color:var(--ink);font-weight:600}
-@media(max-width:1000px){.sec{grid-template-columns:minmax(0,1fr)}.margin{max-width:68ch}}
-section+section{border-top:1px solid var(--rule)}
+.news{list-style:none;margin:0;padding:0}
+.news li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;padding:8px 0;border-bottom:1px dotted var(--rule)}
+.news li:last-child{border:0}
+.news time{font:500 14px/1.9 Inter,sans-serif;color:var(--acc)}
 
-.paper h3{font-size:clamp(22px,2.4vw,26px);font-weight:600;line-height:1.2;margin:0 0 6px}
-.authors{color:var(--mute);margin-bottom:12px}
+.paper h3{font-size:clamp(22px,2.4vw,26px);line-height:1.2;margin:0 0 6px}
+.authors{color:var(--mute);margin-bottom:6px}
 .authors b{color:var(--ink)}
-.diagram{margin:18px 0;background:var(--sea);border:1px solid var(--rule);border-radius:4px;padding:10px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;font:500 13px Inter,sans-serif}
+.badges span,.badges a{border:1px solid var(--rule);border-radius:4px;padding:3px 9px;text-decoration:none}
+.badges span{color:var(--mute)}
+figure{margin:20px 0}
+.diagram{background:var(--tint);border:1px solid var(--rule);border-radius:4px;padding:10px}
 .diagram svg{display:block;width:100%;height:auto}
 .diagram text{font:13px Inter,sans-serif;fill:var(--ink)}
 .diagram .m{fill:var(--mute)}
+figcaption{font:14px/1.5 Inter,sans-serif;color:var(--mute);margin-top:8px}
 .contrib{margin:0;padding-left:20px}
 .contrib li{margin-bottom:6px}
 
-.entry{display:grid;grid-template-columns:minmax(0,1fr);margin-bottom:22px}
-.entry h3{font-size:20px;font-weight:600;margin:0}
-.entry .org{font-style:italic;color:var(--mute)}
-.entry p{margin:4px 0 0}
-.when{font:500 14px Inter,sans-serif;color:var(--acc)}
+.group{font:600 13px Inter,sans-serif;color:var(--mute);margin:26px 0 10px}
+.group:first-child{margin-top:0}
+.entry{margin-bottom:18px}
+.entry h3{font-size:19px;line-height:1.3}
+.entry .org{font-weight:400;font-style:italic;color:var(--mute)}
+.entry p{margin:3px 0 0}
+.code{font:500 13px Inter,sans-serif;margin-left:6px;white-space:nowrap}
+.when{display:block;font:500 14px Inter,sans-serif;color:var(--acc);margin-bottom:2px}
 
-footer{padding-block:48px 64px;border-top:1px solid var(--rule)}
-footer .sec>h2{color:var(--blue)}
+footer{padding-block:clamp(36px,5vw,60px) 64px;border-top:1px solid var(--rule)}
+footer .links{margin-top:6px}
+
+@media print{
+ nav,.skip{display:none}
+ body{font-size:12pt;color:#000;background:#fff}
+ .sec{grid-template-columns:minmax(0,1fr) 180px}
+ .sec>h2,.sec>nav{grid-column:1/-1}
+ a{color:#000}
+ section{break-inside:avoid-page}
+}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="band">
-  <div class="wrap top">
-    <div>
+  <div class="wrap sec">
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#news">News</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="body">
       <h1>Faiza Jalil</h1>
       <p class="role">Machine learning researcher &amp; engineer, London</p>
-      <p>I build and train foundation models and study how to evaluate them rigorously. My research asks how we can find the routes by which ideas travel between fields, and build systems that retrieve them.</p>
-      <p>I'm a machine learning engineer at Cleo. I hold an MSc in AI and Machine Learning from Imperial College London (Distinction) and a BSc in Computer Science from Durham, where I ranked first in my cohort.</p>
+      <p class="lede">I build and train foundation models and study how to evaluate them rigorously. My research asks how models can find the routes by which ideas travel between scientific fields.</p>
+      <p>I'm a machine learning engineer at Cleo. I hold an MSc in Artificial Intelligence and Machine Learning from Imperial College London, with Distinction, and a BSc in Computer Science from Durham University, where I ranked first in my cohort.</p>
       <div class="links">
         <a href="mailto:faizasjalil@gmail.com">faizasjalil@gmail.com</a>
         <a href="https://github.com/faizaj0">GitHub</a>
         <a href="https://www.linkedin.com/in/faiza-j/">LinkedIn</a>
       </div>
     </div>
-
-  </div>
-
-  <div class="wrap thesis">
-    <p>Big ideas rarely stay in one field. Neural networks came from neuroscience; simulated annealing from metalworking. <em>I build models that find where an idea came from.</em></p>
+    <aside class="margin">
+      <p><b>Currently</b>Machine Learning Engineer, Cleo</p>
+      <p><b>Research interests</b>Foundation models, evaluation, post-training, reinforcement learning</p>
+      <p><b>Also</b>The humanities and maps, and where they meet AI</p>
+    </aside>
   </div>
 </header>
 
-<main class="band">
+<main id="main" class="band">
   <div class="wrap">
+
+    <section id="news" class="sec">
+      <h2>News</h2>
+      <div class="body">
+        <ul class="news">
+          <li><time>Now</time><span>Paper on cross-domain scientific inspiration retrieval in preparation for ACL 2027.</span></li>
+          <li><time>Sep 2026</time><span>Joined Cleo as a Machine Learning Engineer.</span></li>
+          <li><time>2026</time><span>Completed my MSc at Imperial College London with Distinction; thesis graded 83%.</span></li>
+          <li><time>2024</time><span>Graduated from Durham University with First Class Honours, ranked first in my cohort.</span></li>
+        </ul>
+      </div>
+    </section>
 
     <section id="research" class="sec">
       <h2>Research</h2>
       <div class="body paper">
         <h3>Graph Reasoning for Cross-Domain Scientific Inspiration Retrieval</h3>
-        <p class="authors"><b>Faiza Jalil</b>, D. Joshi, I. Rekik · <a href="https://github.com/faizaj0/scigraphir">code</a></p>
-        <p>Given a scientific paper, can a model find the work in another field that inspired it? I introduced this task, built a benchmark for it, and trained a graph foundation model that reasons over a scientific knowledge graph to find these cross-field links.</p>
-        <div class="diagram">
-          <svg viewBox="0 0 600 170" role="img" aria-label="Diagram: a query paper in one field connects through a knowledge graph to the paper in another field that inspired it">
-            <rect x="12" y="55" width="130" height="60" rx="6" fill="var(--land)" stroke="var(--blue)" stroke-width="1.5"/>
-            <text x="77" y="80" text-anchor="middle">Query paper</text>
-            <text x="77" y="99" text-anchor="middle" class="m">field A</text>
-            <g stroke="var(--contour)" stroke-width="1.5">
-              <line x1="142" y1="85" x2="210" y2="50"/><line x1="142" y1="85" x2="210" y2="120"/>
-              <line x1="210" y1="50" x2="300" y2="40"/><line x1="210" y1="120" x2="300" y2="130"/>
-              <line x1="210" y1="50" x2="300" y2="130"/><line x1="300" y1="40" x2="380" y2="85"/>
-              <line x1="300" y1="130" x2="380" y2="85"/>
-            </g>
-            <path d="M142 85 L210 50 L300 40 L380 85 L458 85" fill="none" stroke="var(--acc)" stroke-width="3"/>
-            <g fill="var(--land)" stroke="var(--blue)" stroke-width="1.5">
-              <circle cx="210" cy="50" r="9"/><circle cx="210" cy="120" r="9"/>
-              <circle cx="300" cy="40" r="9"/><circle cx="300" cy="130" r="9"/><circle cx="380" cy="85" r="9"/>
-            </g>
-            <text x="255" y="160" text-anchor="middle" class="m">knowledge graph: concepts, methods, papers</text>
-            <rect x="458" y="55" width="130" height="60" rx="6" fill="var(--land)" stroke="var(--acc)" stroke-width="2"/>
-            <text x="523" y="80" text-anchor="middle">Inspiration</text>
-            <text x="523" y="99" text-anchor="middle" class="m">field B</text>
-          </svg>
-        </div>
+        <p class="authors"><b>Faiza Jalil</b>, D. Joshi, I. Rekik</p>
+        <div class="badges"><span>In preparation · ACL 2027</span><span>First author</span><a href="https://github.com/faizaj0/scigraphir">Code</a></div>
+        <p>Many important ideas are borrowed from another field. Given a scientific paper, can a model find the work in a different field that inspired it? I introduced this task, built a benchmark for it, and trained a graph foundation model that reasons over a scientific knowledge graph to find these cross-field links.</p>
+        <figure>
+          <div class="diagram">
+            <svg viewBox="0 0 600 170" role="img" aria-label="Diagram: a query paper in one field connects through a knowledge graph to the paper in another field that inspired it">
+              <rect x="12" y="55" width="130" height="60" rx="6" fill="var(--node)" stroke="var(--blue)" stroke-width="1.5"/>
+              <text x="77" y="80" text-anchor="middle">Query paper</text>
+              <text x="77" y="99" text-anchor="middle" class="m">field A</text>
+              <g stroke="var(--edge)" stroke-width="1.5">
+                <line x1="142" y1="85" x2="210" y2="50"/><line x1="142" y1="85" x2="210" y2="120"/>
+                <line x1="210" y1="50" x2="300" y2="40"/><line x1="210" y1="120" x2="300" y2="130"/>
+                <line x1="210" y1="50" x2="300" y2="130"/><line x1="300" y1="40" x2="380" y2="85"/>
+                <line x1="300" y1="130" x2="380" y2="85"/>
+              </g>
+              <path d="M142 85 L210 50 L300 40 L380 85 L458 85" fill="none" stroke="var(--acc)" stroke-width="3"/>
+              <g fill="var(--node)" stroke="var(--blue)" stroke-width="1.5">
+                <circle cx="210" cy="50" r="9"/><circle cx="210" cy="120" r="9"/>
+                <circle cx="300" cy="40" r="9"/><circle cx="300" cy="130" r="9"/><circle cx="380" cy="85" r="9"/>
+              </g>
+              <text x="255" y="160" text-anchor="middle" class="m">knowledge graph: concepts, methods, papers</text>
+              <rect x="458" y="55" width="130" height="60" rx="6" fill="var(--node)" stroke="var(--acc)" stroke-width="2"/>
+              <text x="523" y="80" text-anchor="middle">Inspiration</text>
+              <text x="523" y="99" text-anchor="middle" class="m">field B</text>
+            </svg>
+          </div>
+          <figcaption>The model reasons along paths in a scientific knowledge graph to reach the cross-field work that inspired a paper.</figcaption>
+        </figure>
         <ul class="contrib">
           <li>A new task, and <b>SIR-4</b>, a benchmark spanning four scientific domains</li>
           <li>A graph foundation model with a new message-passing mechanism that supervises intermediate nodes and gates their messages</li>
@@ -133,60 +193,78 @@ footer .sec>h2{color:var(--blue)}
           <li>LLM baselines restricted to training cutoffs before the data, so they cannot simply remember the answer</li>
         </ul>
       </div>
-      <aside class="margin"><b>Status</b><br>First author. In preparation for ACL 2027.<br><br><b>Where</b><br>I-X, Imperial College London, 2025–26. Thesis graded 83%.</aside>
+      <aside class="margin">
+        <p><b>Where</b>I-X, Imperial College London, 2025–26</p>
+        <p><b>Methods</b>Graph neural networks, knowledge graphs, multi-seed ablations, leakage-safe evaluation</p>
+      </aside>
     </section>
 
     <section id="projects" class="sec">
       <h2>Projects</h2>
       <div class="body">
-        <div class="entry"><h3>Adaptively Calibrated Critics for bipedal walking</h3>
-          <p>Distributional reinforcement learning on BipedalWalker-v3, easy and hardcore modes: adaptively adjusting quantile truncation to reduce overestimation bias, outperforming TD3 and SAC. <a href="https://github.com/faizaj0/ACC">code</a></p></div>
-        <div class="entry"><h3>Robot learning</h3>
-          <p>Q-learning for robot navigation. <a href="https://github.com/faizaj0/robotlearning">code</a></p></div>
-        <div class="entry"><h3>Diffusion models from scratch</h3>
-          <p>A variational autoencoder and a latent denoising diffusion model in PyTorch, trained on a custom image dataset, from data loading to sampling. <a href="https://github.com/faizaj0/hotdog_imagegen">code</a></p></div>
-        <div class="entry"><h3>Efficient CIFAR-100 classification and generation</h3>
-          <p>A ResNet with depthwise separable convolutions under 100,000 parameters, and a conditional spectral-normalisation GAN under one million. <a href="https://github.com/faizaj0/imageGenerationCIFAR100">code</a></p></div>
-        <div class="entry"><h3>Transformer for English–Russian translation</h3>
-          <p>An implementation of the original Transformer, trained on the Opus Books English–Russian corpus. <a href="https://github.com/faizaj0/TransformerTranslationRussian">code</a></p></div>
-        <div class="entry"><h3>Character-level name generation</h3>
-          <p>An LSTM that learns to generate new names. <a href="https://github.com/faizaj0/LSTM_nameGen">code</a></p></div>
-        <div class="entry"><h3>Virtual reality renderer</h3>
-          <p>A 3D renderer with perspective projection, quaternion-based IMU head tracking and level-of-detail optimisation. <a href="https://github.com/faizaj0/VRCourseworkFinal">code</a></p></div>
-        <div class="entry"><h3>Credit card default prediction</h3>
-          <p>Machine learning models for predicting credit card default. <a href="https://github.com/faizaj0/Credit-Card-Default-Prediction">code</a></p></div>
+        <p class="group">Reinforcement learning</p>
+        <div class="entry"><h3>Adaptively Calibrated Critics for bipedal walking<a class="code" href="https://github.com/faizaj0/ACC">code</a></h3>
+          <p>Distributional reinforcement learning on BipedalWalker-v3, in easy and hardcore modes. Adaptively adjusting quantile truncation reduces overestimation bias, outperforming TD3 and SAC.</p></div>
+        <div class="entry"><h3>Robot learning<a class="code" href="https://github.com/faizaj0/robotlearning">code</a></h3>
+          <p>Q-learning for robot navigation.</p></div>
+
+        <p class="group">Generative models</p>
+        <div class="entry"><h3>Diffusion models from scratch<a class="code" href="https://github.com/faizaj0/hotdog_imagegen">code</a></h3>
+          <p>A variational autoencoder and a latent denoising diffusion model in PyTorch, trained on a custom image dataset, from data loading to sampling.</p></div>
+        <div class="entry"><h3>Efficient CIFAR-100 classification and generation<a class="code" href="https://github.com/faizaj0/imageGenerationCIFAR100">code</a></h3>
+          <p>A ResNet with depthwise separable convolutions under 100,000 parameters, and a conditional spectral-normalisation GAN under one million.</p></div>
+
+        <p class="group">Language</p>
+        <div class="entry"><h3>Transformer for English–Russian translation<a class="code" href="https://github.com/faizaj0/TransformerTranslationRussian">code</a></h3>
+          <p>An implementation of the original Transformer, trained on the Opus Books English–Russian corpus.</p></div>
+        <div class="entry"><h3>Character-level name generation<a class="code" href="https://github.com/faizaj0/LSTM_nameGen">code</a></h3>
+          <p>An LSTM that learns to generate new names.</p></div>
+
+        <p class="group">Other</p>
+        <div class="entry"><h3>Virtual reality renderer<a class="code" href="https://github.com/faizaj0/VRCourseworkFinal">code</a></h3>
+          <p>A 3D renderer with perspective projection, quaternion-based IMU head tracking and level-of-detail optimisation.</p></div>
+        <div class="entry"><h3>Credit card default prediction<a class="code" href="https://github.com/faizaj0/Credit-Card-Default-Prediction">code</a></h3>
+          <p>Machine learning models for predicting credit card default.</p></div>
       </div>
-      <aside class="margin"><b>Interests</b><br>Foundation models, evaluation, reinforcement learning. And, outside ML, the humanities and maps: how models represent place and history.<br><br><a href="https://github.com/faizaj0">All repositories on GitHub</a></aside>
+      <aside class="margin"><p><b>More</b><a href="https://github.com/faizaj0">All repositories on GitHub</a></p></aside>
     </section>
 
     <section id="experience" class="sec">
       <h2>Experience</h2>
       <div class="body">
-        <div class="entry"><span class="when">2026 – present</span><h3>Machine Learning Engineer <span class="org">· Cleo</span></h3>
-          <p>Building and training a transformer foundation model on financial transaction sequences; A/B-tested and deployed to 15% of a multi-million user base.</p></div>
-        <div class="entry"><span class="when">2025 – 2026</span><h3>Postgraduate Researcher <span class="org">· I-X, Imperial College London</span></h3>
-          <p>Graph foundation models for scientific retrieval; benchmark design; multi-seed ablations on GPU clusters.</p></div>
-        <div class="entry"><span class="when">2025 – 2026</span><h3>Machine Learning Research Intern <span class="org">· UN World Food Programme</span></h3>
-          <p>Preference-based post-training (DPO) of an open-weight LLM for a tool-calling agent; graph retrieval for forensic investigations.</p></div>
-        <div class="entry"><span class="when">2025 – 2026</span><h3>AI Software Engineer <span class="org">· AlphaSights</span></h3>
-          <p>Benchmarking LLMs and retrieval models with LLM-as-a-judge and significance tests; agentic retrieval in production.</p></div>
-        <div class="entry"><span class="when">2024</span><h3>Machine Learning Intern <span class="org">· Geoteric</span></h3>
-          <p>U-Net and GAN models on 3D seismic data with distributed PyTorch.</p></div>
+        <div class="entry"><span class="when">Sep 2026 – present</span><h3>Machine Learning Engineer <span class="org">· Cleo, London</span></h3>
+          <p>Building and training a transformer foundation model on financial transaction sequences. It outperforms the production gradient-boosting model, and was A/B-tested and deployed to 15% of a multi-million user base.</p></div>
+        <div class="entry"><span class="when">Mar 2025 – Aug 2026</span><h3>Postgraduate Researcher <span class="org">· I-X, Imperial College London</span></h3>
+          <p>Graph foundation models for scientific retrieval, benchmark design, and multi-seed ablations on GPU clusters.</p></div>
+        <div class="entry"><span class="when">Oct 2025 – Jun 2026</span><h3>Machine Learning Research Intern <span class="org">· UN World Food Programme</span></h3>
+          <p>Preference-based post-training (DPO) of an open-weight LLM to power a tool-calling agent, and graph retrieval for forensic investigations.</p></div>
+        <div class="entry"><span class="when">Oct 2025 – Mar 2026</span><h3>AI Software Engineer <span class="org">· AlphaSights, London</span></h3>
+          <p>Benchmarked LLMs and retrieval models with LLM-as-a-judge and significance tests, which set production model selection; shipped agentic retrieval to production.</p></div>
+        <div class="entry"><span class="when">Jun – Sep 2024</span><h3>Machine Learning Intern <span class="org">· Geoteric, Newcastle</span></h3>
+          <p>U-Net and GAN models on 3D seismic data with distributed PyTorch, optimised for real-time edge inference.</p></div>
       </div>
-      <aside class="margin"><b>Education</b><br>MSc Computing (AI and Machine Learning), Imperial College London, 2024–26. Distinction, 81%.<br><br>BSc Computer Science, Durham University, 2020–24. First Class; ranked 1st in cohort; two Exceptional Achievement Awards.</aside>
+      <aside class="margin">
+        <p><b>Education</b></p>
+        <p>MSc Computing (Artificial Intelligence and Machine Learning), Imperial College London, 2024–26. Distinction, 81%; thesis 83%.</p>
+        <p>BSc Computer Science, Durham University, 2020–24. First Class Honours; ranked 1st in cohort; two Exceptional Achievement Awards.</p>
+      </aside>
     </section>
 
   </div>
 </main>
 
-<footer class="band">
+<footer id="contact" class="band">
   <div class="wrap sec">
-    <h2>Correspondence</h2>
+    <h2>Contact</h2>
     <div class="body">
       <p>I'm always glad to talk about research, machine learning, or maps.</p>
-      <p class="sans" style="font-size:16px"><a href="mailto:faizasjalil@gmail.com">faizasjalil@gmail.com</a> · <a href="https://github.com/faizaj0">github.com/faizaj0</a> · <a href="https://www.linkedin.com/in/faiza-j/">linkedin.com/in/faiza-j</a></p>
+      <div class="links">
+        <a href="mailto:faizasjalil@gmail.com">faizasjalil@gmail.com</a>
+        <a href="https://github.com/faizaj0">github.com/faizaj0</a>
+        <a href="https://www.linkedin.com/in/faiza-j/">linkedin.com/in/faiza-j</a>
+      </div>
     </div>
-    <aside class="margin">London, UK<br>Last updated December 2026</aside>
+    <aside class="margin"><p>London, UK</p><p>Last updated December 2026</p></aside>
   </div>
 </footer>
 
